@@ -12,7 +12,7 @@ const response = await fetch(sourceUrl);
 if (!response.ok) throw new Error("Could not download course site: " + response.status);
 let html = await response.text();
 
-const imageUrls = [...new Set([...html.matchAll(/<img\\b[^>]*\\bsrc=["'](https?:\\/\\/[^"']+)["'][^>]*>/gi)].map(m => m[1]))];
+const imageUrls = [...new Set([...html.matchAll(/<img\b[^>]*\bsrc=["'](https?:\/\/[^"']+)["'][^>]*>/gi)].map(m => m[1]))];
 let downloaded = 0;
 for (const url of imageUrls) {
   try {
