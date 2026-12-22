@@ -1,25 +1,28 @@
-# Design University for macOS
+# English Dictionary for macOS
 
-An offline desktop wrapper for the Design University course website.
+A private, offline dictionary-search app for Mac.
 
-## What works offline
+## How it works
 
-- Course lectures and text content
-- Images bundled into the app at build time (when the source image is downloadable)
-- Existing local study tools, quizzes, glossary, portfolio and notes
-- Progress and notes saved in the app's local storage on this Mac
+1. Download the dictionary PDF from the original link below.
+2. Open English Dictionary.app.
+3. Click Choose PDF and select the downloaded file.
+4. The app extracts the text locally and stores a searchable index on this Mac.
+5. After the first import, searching works offline. You can save words and export your vocabulary list.
 
-Cloudflare AI requires an internet connection and is not included as an offline model. The built-in study coach works locally.
+**The PDF itself is not included in this public repository or in the DMG.** The linked file's redistribution rights have not been established. The app only processes a PDF that you choose on your own Mac; it does not upload the file.
+
+Original PDF link: https://s3.amazonaws.com/zcom-media/sites/a0iE000000LhWtrIAF/media/mediamanager/largedictionary.pdf
 
 ## Build the DMG
 
-1. Open the **Actions** tab in this repository.
-2. Choose **Build macOS app**.
-3. Click **Run workflow** and wait for the job to finish.
-4. Open the completed workflow run and download the **Design-University-macOS** artifact.
-5. Unzip the artifact to get the `.dmg`, open it, and drag **Design University** into Applications.
+1. Open the Actions tab.
+2. Choose Build macOS dictionary.
+3. Click Run workflow.
+4. When the build finishes, download the English-Dictionary-macOS artifact and unzip it to get the DMG.
+5. Open the DMG and drag English Dictionary to Applications.
 
-The workflow downloads the latest `index.html` from [tiram1suu/eng_d](https://github.com/tiram1suu/eng_d) and bundles its image resources before packaging.
+The app is a universal build for Apple Silicon and Intel Macs. It is not signed/notarized with an Apple Developer ID, so macOS may show an unidentified-developer warning.
 
 ## Local development
 
@@ -30,12 +33,8 @@ npm install
 npm start
 ```
 
-To build locally on macOS:
+Build locally on macOS:
 
 ```bash
 npm run dist
 ```
-
-## macOS security note
-
-The generated app is not signed or notarized with an Apple Developer ID. macOS may show an unidentified-developer warning. For personal use, use Finder > Control-click the app > Open, then confirm. Do not bypass this warning for apps from sources you do not trust.
