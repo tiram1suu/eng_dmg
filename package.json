@@ -1,30 +1,31 @@
 {
-  "name": "design-university",
-  "productName": "Design University",
+  "name": "english-dictionary",
+  "productName": "English Dictionary",
   "version": "1.0.0",
-  "description": "Offline desktop edition of Design University",
+  "description": "Offline searchable English dictionary from a user-imported PDF",
   "main": "src/main.cjs",
-  "author": "Design University",
+  "author": "English Dictionary",
   "license": "UNLICENSED",
   "scripts": {
-    "prepare:content": "node scripts/prepare-content.mjs",
-    "start": "npm run prepare:content && electron .",
-    "dist": "npm run prepare:content && electron-builder --mac dmg"
+    "start": "electron .",
+    "dist": "electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "pdfjs-dist": "3.11.174"
   },
   "devDependencies": {
     "electron": "^36.0.0",
     "electron-builder": "^26.0.12"
   },
   "build": {
-    "appId": "edu.designuniversity.desktop",
-    "productName": "Design University",
+    "appId": "app.englishdictionary.offline",
+    "productName": "English Dictionary",
     "directories": {
-      "output": "dist",
-      "buildResources": "build"
+      "output": "dist"
     },
     "files": [
       "src/**/*",
-      "content/**/*",
+      "node_modules/pdfjs-dist/**/*",
       "package.json"
     ],
     "mac": {
@@ -37,10 +38,10 @@
         }
       ],
       "category": "public.app-category.education",
-      "artifactName": "Design-University-${version}-${arch}.${ext}"
+      "artifactName": "English-Dictionary-${version}-${arch}.${ext}"
     },
     "dmg": {
-      "title": "Design University",
+      "title": "English Dictionary",
       "contents": [
         {
           "x": 130,
