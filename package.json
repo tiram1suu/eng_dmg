@@ -1,0 +1,60 @@
+{
+  "name": "design-university",
+  "productName": "Design University",
+  "version": "1.0.0",
+  "description": "Offline desktop edition of Design University",
+  "main": "src/main.cjs",
+  "author": "Design University",
+  "license": "UNLICENSED",
+  "scripts": {
+    "prepare:content": "node scripts/prepare-content.mjs",
+    "start": "npm run prepare:content && electron .",
+    "dist": "npm run prepare:content && electron-builder --mac dmg"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "edu.designuniversity.desktop",
+    "productName": "Design University",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "content/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.education",
+      "artifactName": "Design-University-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "Design University",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "npmRebuild": false
+  }
+}
